@@ -6,8 +6,5 @@ nixPkgs = ['php83', 'php83Extensions.pdo_mysql', 'php83Extensions.mbstring', 'ph
 [phases.install]
 cmds = ['composer install --no-dev --optimize-autoloader']
 
-[phases.build]
-cmds = ['php artisan optimize --no-interaction']
-
 [start]
 cmd = 'php artisan migrate --force --no-interaction && php artisan serve --host=0.0.0.0 --port=${PORT:-8080}'
